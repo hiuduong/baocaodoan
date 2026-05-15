@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Linh Dê • Huyền Quẻ Tết</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --teal:#15d6c5;
+  --cyan:#78fff5;
+  --gold:#ffd84d;
+  --bg:#040b16;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Be Vietnam Pro',sans-serif;
+  background:
+  radial-gradient(circle at top,#1fd1c230,transparent 40%),
+  radial-gradient(circle at bottom,#ffb3001a,transparent 40%),
+  linear-gradient(135deg,#02060d,#061223);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ===== TẾT LIGHT ===== */
+.tet-lights{
+  position:fixed;
+  inset:0;
+  background:
+  radial-gradient(circle at top,rgba(255,215,0,.12),transparent 40%),
+  radial-gradient(circle at bottom,rgba(255,120,0,.08),transparent 40%);
+  pointer-events:none;
+}
+
+/* ĐÈN LỒNG */
+.lantern{
+  position:fixed;
+  top:20px;
+  font-size:60px;
+  animation:swing 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px orange);
+}
+.lantern.left{left:20px;}
+.lantern.right{right:20px;}
+
+@keyframes swing{
+  0%,100%{transform:rotate(-5deg);}
+  50%{transform:rotate(5deg);}
+}
+
+/* HOA MAI */
+.mai-container{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.mai{
+  position:absolute;
+  color:#ffd84d;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh);opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(110vh);opacity:.2;}
+}
+
+/* CARD */
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:40px;
+}
+
+.card{
+  width:100%;
+  max-width:1000px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:30px;
+  backdrop-filter:blur(20px);
+  overflow:hidden;
+  box-shadow:0 0 80px rgba(0,255,200,.15);
+}
+
+/* LEFT */
+.left{
+  padding:50px;
+}
+
+h1{
+  font-size:50px;
+  background:linear-gradient(90deg,#fff7c2,#ffd84d,#fff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ORACLE */
+.oracle{
+  margin-top:20px;
+  padding:20px;
+  background:rgba(0,0,0,.3);
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn{
+  margin-top:20px;
+  padding:15px 30px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:bold;
+  color:white;
+  background:linear-gradient(135deg,#15d6c5,#0f7fa0,#ffd84d);
+  background-size:200% 200%;
+  animation:glow 4s infinite;
+}
+
+@keyframes glow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* RIGHT */
+.right{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.goat-core{
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:radial-gradient(circle,#1effe2,#0a3f57);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  box-shadow:0 0 60px rgba(0,255,225,.4);
+}
+
+.goat-core img{
+  width:90%;
+  filter:drop-shadow(0 0 20px rgba(0,255,225,.4));
+}
+
+/* LOADING */
+.loading{
+  display:none;
+  margin-top:10px;
+}
+
+.loading.active{
+  display:block;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:20px;
+  font-size:12px;
+  opacity:.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="tet-lights"></div>
+
+<div class="lantern left">🏮</div>
+<div class="lantern right">🏮</div>
+
+<div class="mai-container" id="maiContainer"></div>
+
+<div class="container">
+<div class="card">
+
+<div class="left">
+<h1>Linh Dê Huyền Quẻ</h1>
+
+<div class="oracle">
+<div id="title">Chờ khai quẻ...</div>
+<div id="content">Nhấn nút để bắt đầu gieo quẻ.</div>
+
+<div class="loading" id="loading">Đang gieo quẻ...</div>
+
+<button class="btn" onclick="cast()">🔮 Gieo Quẻ</button>
+</div>
+
+<div class="footer"> </div>
+</div>
+
+<div class="right">
+<div class="goat-core">
+<img src="logo hop1.png">
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* HOA MAI */
+const container=document.getElementById("maiContainer");
+
+function createMai(){
+  const m=document.createElement("div");
+  m.className="mai";
+  m.innerHTML="✿";
+  m.style.left=Math.random()*100+"vw";
+  m.style.fontSize=(10+Math.random()*20)+"px";
+  m.style.animationDuration=(5+Math.random()*5)+"s";
+  container.appendChild(m);
+  setTimeout(()=>m.remove(),10000);
+}
+setInterval(createMai,300);
+
+/* QUẺ */
+const data=[
+{t:"Đại Cát",c:"Một vận hội mới đang mở ra trước mắt bạn. Những bế tắc cũ sẽ dần tan biến và quý nhân sẽ xuất hiện đúng lúc.."},
+{t:"Tài Lộc",c:"Bạn đang bước vào chu kỳ tài khí mạnh. Công việc, tiền bạc và cơ hội sẽ đến liên tục trong thời gian tới."},
+{t:"Tình Duyên",c:"Một mối quan hệ sâu sắc đang dần hình thành. Hãy mở lòng và chân thành với cảm xúc của chính mình."},
+{t:"Chuyển Mệnh",c:"Một thay đổi lớn sắp xảy ra. Đừng sợ mất đi điều cũ, vì chính điều đó sẽ mở đường cho tương lai tốt hơn."},
+{t:"Thiên Thời Xuất Hiện",c:"Đây là thời điểm thích hợp để hành động. Nếu còn điều muốn thực hiện, đừng chần chừ thêm nữa."},
+{t:"Linh Khí Hộ Mệnh",c:"Năng lượng tốt đang bao quanh bạn. Giữ lòng thiện lương sẽ giúp mọi việc trở nên hanh thông hơn"}
+];
+
+/* GIEO QUẺ 8 GIÂY */
+function cast(){
+  document.getElementById("loading").classList.add("active");
+
+  setTimeout(()=>{
+    const r=data[Math.floor(Math.random()*data.length)];
+    document.getElementById("title").innerText=r.t;
+    document.getElementById("content").innerText=r.c;
+    document.getElementById("loading").classList.remove("active");
+  },3000);
+}
+
+</script>
+
+</body>
+</html>

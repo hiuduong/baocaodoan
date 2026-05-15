@@ -4,17 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>Linh Dê • Huyền Quẻ Tết</title>
+<title>Linh Dê • Huyền Quẻ Việt</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 
 <style>
 
 :root{
+  --bg:#040b16;
+  --navy:#07162b;
   --teal:#15d6c5;
   --cyan:#78fff5;
-  --gold:#ffd84d;
-  --bg:#040b16;
+  --glass:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.08);
+  --text:#f3ffff;
+  --muted:#9bc5c7;
 }
 
 *{
@@ -23,41 +28,83 @@
   box-sizing:border-box;
 }
 
+html{
+  scroll-behavior:smooth;
+}
+
 body{
   font-family:'Be Vietnam Pro',sans-serif;
   background:
-  radial-gradient(circle at top,#1fd1c230,transparent 40%),
-  radial-gradient(circle at bottom,#ffb3001a,transparent 40%),
-  linear-gradient(135deg,#02060d,#061223);
-  color:white;
+  radial-gradient(circle at top left,#12d4c229 0%,transparent 35%),
+  radial-gradient(circle at bottom right,#00b7ff1f 0%,transparent 35%),
+  linear-gradient(135deg,#02060d,#061223 45%,#03101d);
+  color:var(--text);
   overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
 }
 
-/* ===== TẾT LIGHT ===== */
-.tet-lights{
+/* NOISE */
+body::before{
+  content:'';
   position:fixed;
   inset:0;
-  background:
-  radial-gradient(circle at top,rgba(255,215,0,.12),transparent 40%),
-  radial-gradient(circle at bottom,rgba(255,120,0,.08),transparent 40%);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='rgba(255,255,255,0.03)'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  opacity:.35;
   pointer-events:none;
 }
 
-/* ĐÈN LỒNG */
-.lantern{
-  position:fixed;
-  top:20px;
-  font-size:60px;
-  animation:swing 4s ease-in-out infinite;
-  filter:drop-shadow(0 0 20px orange);
+/* BACKGROUND LIGHT */
+.blur{
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(120px);
+  z-index:0;
 }
-.lantern.left{left:20px;}
-.lantern.right{right:20px;}
 
-@keyframes swing{
-  0%,100%{transform:rotate(-5deg);}
-  50%{transform:rotate(5deg);}
+.blur.one{
+  background:#1effe22b;
+  top:-200px;
+  left:-120px;
 }
+
+.blur.two{
+  background:#0aa8ff22;
+  right:-150px;
+  bottom:-250px;
+}
+
+/* STARS */
+.stars{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:.4;
+  animation:twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  0%,100%{
+    opacity:.2;
+    transform:scale(1);
+  }
+
+  50%{
+    opacity:1;
+    transform:scale(1.8);
+  }
+}
+
 
 /* HOA MAI */
 .mai-container{
@@ -78,108 +125,510 @@ body{
   100%{transform:translateY(110vh);opacity:.2;}
 }
 
-/* CARD */
+/* ĐÈN LỒNG */
+.lantern{
+  position:fixed !important;
+  top:20px;
+  font-size:60px;
+  animation:swing 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px orange);
+}
+.lantern.left{left:20px;}
+.lantern.right{right:20px;}
+
+@keyframes swing{
+  0%,100%{transform:rotate(-5deg);}
+  50%{transform:rotate(5deg);}
+}
+
+/* MAIN */
 .container{
+  width:100%;
+  min-height:100vh;
   display:flex;
   justify-content:center;
   align-items:center;
-  min-height:100vh;
-  padding:40px;
+  padding:40px 20px;
+  position:relative;
+  z-index:2;
 }
 
 .card{
   width:100%;
-  max-width:1000px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
+  max-width:1100px;
+  border-radius:40px;
   background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:30px;
-  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(24px);
   overflow:hidden;
-  box-shadow:0 0 80px rgba(0,255,200,.15);
+  box-shadow:
+  0 20px 60px rgba(0,0,0,.55),
+  inset 0 0 0 1px rgba(255,255,255,.02);
+  position:relative;
 }
 
-/* LEFT */
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:720px;
+}
+
 .left{
-  padding:50px;
+  padding:70px;
+  position:relative;
+  overflow:hidden;
+}
+
+.right{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px;
+}
+
+/* DECOR */
+.pattern{
+  position:absolute;
+  inset:0;
+  background-image:
+  linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(to bottom,transparent,black,transparent);
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 18px;
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  margin-bottom:28px;
+  color:#b8ece7;
+  font-size:14px;
+  letter-spacing:.5px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 12px var(--teal);
 }
 
 h1{
-  font-size:50px;
-  background:linear-gradient(90deg,#fff7c2,#ffd84d,#fff);
+  font-size:72px;
+  line-height:1;
+  font-weight:800;
+  margin-bottom:25px;
+  letter-spacing:-2px;
+  background:linear-gradient(90deg,#7ffff5,#ffffff);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
 }
 
-/* ORACLE */
-.oracle{
-  margin-top:20px;
-  padding:20px;
-  background:rgba(0,0,0,.3);
-  border-radius:20px;
+.desc{
+  font-size:18px;
+  line-height:2;
+  color:#c3e7e4;
+  max-width:520px;
+}
+
+/* GOAT */
+.goat-wrapper{
   position:relative;
-  overflow:hidden;
-}
-
-.btn{
-  margin-top:20px;
-  padding:15px 30px;
-  border:none;
-  border-radius:999px;
-  cursor:pointer;
-  font-weight:bold;
-  color:white;
-  background:linear-gradient(135deg,#15d6c5,#0f7fa0,#ffd84d);
-  background-size:200% 200%;
-  animation:glow 4s infinite;
-}
-
-@keyframes glow{
-  0%{background-position:0% 50%;}
-  50%{background-position:100% 50%;}
-  100%{background-position:0% 50%;}
-}
-
-/* RIGHT */
-.right{
+  width:420px;
+  height:420px;
   display:flex;
   justify-content:center;
   align-items:center;
 }
+
+.ring{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);
+}
+
+.ring.one{
+  width:420px;
+  height:420px;
+  animation:spin 24s linear infinite;
+}
+
+.ring.two{
+  width:320px;
+  height:320px;
+  animation:spinReverse 18s linear infinite;
+}
+
+.ring.three{
+  width:240px;
+  height:240px;
+  animation:spin 12s linear infinite;
+}
+
+@keyframes spin{
+  from{
+    transform:rotate(0deg);
+  }
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes spinReverse{
+  from{
+    transform:rotate(360deg);
+  }
+  to{
+    transform:rotate(0deg);
+  }
+}
+
+.symbols{
+  position:absolute;
+  width:100%;
+  height:100%;
+  animation:spin 30s linear infinite;
+}
+
+.symbols span{
+  position:absolute;
+  font-size:22px;
+  color:rgba(255,255,255,.35);
+}
+
+.symbols span:nth-child(1){top:20px;left:50%;}
+.symbols span:nth-child(2){top:50%;right:20px;}
+.symbols span:nth-child(3){bottom:20px;left:50%;}
+.symbols span:nth-child(4){top:50%;left:20px;}
 
 .goat-core{
-  width:250px;
-  height:250px;
+  width:260px;
+  height:260px;
   border-radius:50%;
-  background:radial-gradient(circle,#1effe2,#0a3f57);
+  position:relative;
+
   display:flex;
   justify-content:center;
   align-items:center;
-  position:relative;
-  box-shadow:0 0 60px rgba(0,255,225,.4);
+
+  overflow:hidden;
+
+  background:
+  radial-gradient(circle at 30% 30%,
+  rgba(90,255,240,.95),
+  rgba(0,120,130,.95));
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.12);
+
+  box-shadow:
+  0 0 80px rgba(0,255,225,.25),
+  inset 0 0 50px rgba(255,255,255,.12),
+  0 0 120px rgba(0,255,200,.15);
+
+  animation:
+  float 6s ease-in-out infinite;
+}
+
+.goat-core::before{
+  content:'';
+  position:absolute;
+  inset:-18px;
+
+  border-radius:50%;
+
+  border:
+  2px solid rgba(120,255,245,.18);
+
+  animation:
+  spin 12s linear infinite;
+}
+
+.goat-core::after{
+  content:'';
+  position:absolute;
+
+  width:140%;
+  height:140%;
+
+  background:
+  conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(0,255,225,.25),
+    transparent
+  );
+
+  animation:
+  spinReverse 8s linear infinite;
+
+  border-radius:50%;
+
+  filter:blur(18px);
 }
 
 .goat-core img{
   width:90%;
-  filter:drop-shadow(0 0 20px rgba(0,255,225,.4));
+  height:90%;
+  object-fit:contain;
+
+  position:relative;
+  z-index:3;
+
+  filter:
+  drop-shadow(0 0 30px rgba(0,255,225,.35))
+  brightness(1.08)
+  contrast(1.05);
+
+  animation:
+  pulse 4s ease-in-out infinite;
+}
+
+.goat-core:hover{
+  transform:
+  scale(1.03)
+  rotate(1deg);
+
+  transition:.5s;
+}
+
+@keyframes pulse{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.05);
+  }
+
+}
+
+@keyframes float{
+
+  0%,100%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-14px);
+  }
+
+}
+
+@keyframes spin{
+
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}
+
+@keyframes spinReverse{
+
+  from{
+    transform:rotate(360deg);
+  }
+
+  to{
+    transform:rotate(0deg);
+  }
+
+}
+
+/* ORACLE */
+.oracle{
+  margin-top:45px;
+  padding:35px;
+  border-radius:28px;
+  background:
+  linear-gradient(145deg,rgba(255,255,255,.04),rgba(0,0,0,.25));
+  border:1px solid rgba(255,255,255,.06);
+  position:relative;
+  overflow:hidden;
+}
+
+.oracle::before{
+  content:'';
+  position:absolute;
+  width:300px;
+  height:300px;
+  background:#11ffe111;
+  border-radius:50%;
+  top:-120px;
+  right:-80px;
+  filter:blur(50px);
+}
+
+.status{
+  color:#7efff5;
+  margin-bottom:15px;
+  font-size:14px;
+  letter-spacing:2px;
+}
+
+.fortune-title{
+  font-size:40px;
+  margin-bottom:18px;
+  font-weight:700;
+}
+
+.fortune-content{
+  font-size:18px;
+  line-height:2;
+  color:#ddffff;
+}
+
+/* BUTTON */
+.controls{
+  margin-top:35px;
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.btn{
+  border:none;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  padding:18px 38px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#15d7c5,#0f7fa0);
+  color:white;
+  font-size:17px;
+  font-weight:700;
+  transition:.35s;
+  box-shadow:
+  0 10px 30px rgba(0,255,225,.2);
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:
+  0 18px 40px rgba(0,255,225,.3);
+}
+
+.btn::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.35),
+    transparent
+  );
+  transition:.6s;
+}
+
+.btn:hover::before{
+  left:100%;
+}
+
+.small{
+  color:#9ec8ca;
+  font-size:14px;
 }
 
 /* LOADING */
 .loading{
   display:none;
-  margin-top:10px;
+  margin-top:30px;
 }
 
 .loading.active{
   display:block;
 }
 
+.loader-ring{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.08);
+  border-top:3px solid var(--cyan);
+  animation:spin 1.2s linear infinite;
+  margin-bottom:20px;
+}
+
+.loading-text{
+  color:#a9e4e1;
+  letter-spacing:2px;
+  font-size:14px;
+}
+
 /* FOOTER */
 .footer{
-  margin-top:20px;
-  font-size:12px;
-  opacity:.6;
+  margin-top:35px;
+  color:#8fbdbf;
+  font-size:14px;
+}
+
+/* MOBILE */
+@media(max-width:980px){
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .left{
+    padding:40px 25px;
+  }
+
+  h1{
+    font-size:48px;
+  }
+
+  .goat-wrapper{
+    width:300px;
+    height:300px;
+  }
+
+  .ring.one{
+    width:300px;
+    height:300px;
+  }
+
+  .ring.two{
+    width:230px;
+    height:230px;
+  }
+
+  .ring.three{
+    width:160px;
+    height:160px;
+  }
+
+  .goat-core{
+    width:130px;
+    height:130px;
+    font-size:70px;
+  }
+
+  .fortune-title{
+    font-size:30px;
+  }
+
+  .fortune-content{
+    font-size:16px;
+  }
+
 }
 
 </style>
@@ -187,7 +636,10 @@ h1{
 
 <body>
 
-<div class="tet-lights"></div>
+<div class="blur one"></div>
+<div class="blur two"></div>
+
+<div class="stars" id="stars"></div>
 
 <div class="lantern left">🏮</div>
 <div class="lantern right">🏮</div>
@@ -195,30 +647,105 @@ h1{
 <div class="mai-container" id="maiContainer"></div>
 
 <div class="container">
+
 <div class="card">
 
+<div class="grid">
+
+<!-- LEFT -->
 <div class="left">
-<h1>Linh Dê Huyền Quẻ</h1>
+
+<div class="pattern"></div>
+
+<div class="badge">
+<div class="dot"></div>
+LINH DÊ • HUYỀN HỌC VIỆT NAM
+</div>
+
+<h1>
+Gieo Quẻ<br>
+Tương Lai
+</h1>
+
+<!-- <p class="desc">
+Một trải nghiệm huyền học hiện đại mang phong cách Việt Nam đương đại.
+Hệ thống quẻ được thiết kế theo phong cách dark luxury kết hợp hiệu ứng
+ánh sáng, chuyển động điện ảnh và nghi thức gieo quẻ kéo dài để tạo cảm giác
+thiêng liêng, huyền bí và chân thực hơn.
+</p> -->
 
 <div class="oracle">
-<div id="title">Chờ khai quẻ...</div>
-<div id="content">Nhấn nút để bắt đầu gieo quẻ.</div>
 
-<div class="loading" id="loading">Đang gieo quẻ...</div>
-
-<button class="btn" onclick="cast()">🔮 Gieo Quẻ</button>
+<div class="status">
+✦ THIÊN CƠ ĐANG HIỂN LỘ
 </div>
 
-<div class="footer"> </div>
+<div class="fortune-title" id="fortuneTitle">
+Chờ Khai Mở
 </div>
 
+<div class="fortune-content" id="fortuneContent">
+Tĩnh tâm vài giây, hít một hơi thật sâu rồi nhấn “Gieo Quẻ”.
+Hãy để Linh Dê dẫn lối cho vận mệnh của bạn hôm nay.
+</div>
+
+<div class="loading" id="loading">
+
+<div class="loader-ring"></div>
+
+<div class="loading-text" id="loadingText">
+ĐANG KẾT NỐI LINH KHÍ...
+</div>
+
+</div>
+
+<div class="controls">
+
+<button class="btn" onclick="castFortune()">
+🔮 Gieo Quẻ
+</button>
+
+<div class="small">
+Nghi thức đang thực hiện
+</div>
+
+</div>
+
+<div class="footer">
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
 <div class="right">
-<div class="goat-core">
-<img src="logo hop1.png">
+
+<div class="goat-wrapper">
+
+<div class="ring one"></div>
+<div class="ring two"></div>
+<div class="ring three"></div>
+
+<div class="symbols">
+<span>☯</span>
+<span>✦</span>
+<span>☾</span>
+<span>⚜</span>
 </div>
+
+<div class="goat-core">
+    <img src="logo hop11.png" alt="Linh Dê">
 </div>
 
 </div>
+
+</div>
+
+</div>
+
+</div>
+
 </div>
 
 <script>
@@ -238,27 +765,148 @@ function createMai(){
 }
 setInterval(createMai,300);
 
+/* SAO */
+const stars = document.getElementById('stars');
+
+for(let i=0;i<160;i++){
+
+  const star = document.createElement('div');
+
+  star.classList.add('star');
+
+  star.style.left = Math.random()*100 + '%';
+  star.style.top = Math.random()*100 + '%';
+
+  star.style.animationDelay = Math.random()*5 + 's';
+
+  stars.appendChild(star);
+}
+
+
 /* QUẺ */
-const data=[
-{t:"Đại Cát",c:"Một vận hội mới đang mở ra trước mắt bạn. Những bế tắc cũ sẽ dần tan biến và quý nhân sẽ xuất hiện đúng lúc.."},
-{t:"Tài Lộc",c:"Bạn đang bước vào chu kỳ tài khí mạnh. Công việc, tiền bạc và cơ hội sẽ đến liên tục trong thời gian tới."},
-{t:"Tình Duyên",c:"Một mối quan hệ sâu sắc đang dần hình thành. Hãy mở lòng và chân thành với cảm xúc của chính mình."},
-{t:"Chuyển Mệnh",c:"Một thay đổi lớn sắp xảy ra. Đừng sợ mất đi điều cũ, vì chính điều đó sẽ mở đường cho tương lai tốt hơn."},
-{t:"Thiên Thời Xuất Hiện",c:"Đây là thời điểm thích hợp để hành động. Nếu còn điều muốn thực hiện, đừng chần chừ thêm nữa."},
-{t:"Linh Khí Hộ Mệnh",c:"Năng lượng tốt đang bao quanh bạn. Giữ lòng thiện lương sẽ giúp mọi việc trở nên hanh thông hơn"}
+const fortunes = [
+
+{
+title:"Đại Cát",
+content:"Một vận hội mới đang mở ra trước mắt bạn. Những bế tắc cũ sẽ dần tan biến và quý nhân sẽ xuất hiện đúng lúc."
+},
+
+{
+title:"Quẻ Chuyển Mệnh",
+content:"Một thay đổi lớn sắp xảy ra. Đừng sợ mất đi điều cũ, vì chính điều đó sẽ mở đường cho tương lai tốt hơn."
+},
+
+{
+title:"Tài Lộc Hưng Thịnh",
+content:"Bạn đang bước vào chu kỳ tài khí mạnh. Công việc, tiền bạc và cơ hội sẽ đến liên tục trong thời gian tới."
+},
+
+{
+title:"Linh Khí Hộ Mệnh",
+content:"Năng lượng tốt đang bao quanh bạn. Giữ lòng thiện lương sẽ giúp mọi việc trở nên hanh thông hơn."
+},
+
+{
+title:"Tình Duyên Khai Hoa",
+content:"Một mối quan hệ sâu sắc đang dần hình thành. Hãy mở lòng và chân thành với cảm xúc của chính mình."
+},
+
+{
+title:"Thiên Thời Xuất Hiện",
+content:"Đây là thời điểm thích hợp để hành động. Nếu còn điều muốn thực hiện, đừng chần chừ thêm nữa."
+}
+
 ];
 
-/* GIEO QUẺ 8 GIÂY */
-function cast(){
-  document.getElementById("loading").classList.add("active");
+const loadingTexts = [
 
+"ĐANG KẾT NỐI LINH KHÍ...",
+"THIÊN CƠ ĐANG XOAY CHUYỂN...",
+"LINH DÊ ĐANG SOI QUẺ...",
+"PHÂN TÍCH VẬN MỆNH...",
+"TRÍCH XUẤT THIÊN CƠ...",
+"SẮP HIỂN LỘ QUẺ..."
+];
+
+let loadingInterval;
+
+/* GIEO QUẺ */
+function castFortune(){
+
+  const loading = document.getElementById('loading');
+  const loadingText = document.getElementById('loadingText');
+
+  loading.classList.add('active');
+
+  let step = 0;
+
+  loadingInterval = setInterval(()=>{
+
+    loadingText.innerText =
+    loadingTexts[step % loadingTexts.length];
+
+    step++;
+
+  },1200);
+
+  /* THỜI GIAN GIEO QUẺ */
   setTimeout(()=>{
-    const r=data[Math.floor(Math.random()*data.length)];
-    document.getElementById("title").innerText=r.t;
-    document.getElementById("content").innerText=r.c;
-    document.getElementById("loading").classList.remove("active");
+
+    clearInterval(loadingInterval);
+
+    loading.classList.remove('active');
+
+    const random =
+    fortunes[Math.floor(Math.random()*fortunes.length)];
+
+    document.getElementById('fortuneTitle').innerText =
+    random.title;
+
+    document.getElementById('fortuneContent').innerText =
+    random.content;
+
+    const oracle =
+    document.querySelector('.oracle');
+
+    oracle.animate([
+      {
+        transform:'scale(.95)',
+        opacity:.3,
+        filter:'blur(10px)'
+      },
+      {
+        transform:'scale(1.03)',
+        opacity:1,
+        filter:'blur(0px)'
+      },
+      {
+        transform:'scale(1)',
+        opacity:1
+      }
+    ],{
+      duration:1200,
+      easing:'ease'
+    });
+
   },3000);
+
 }
+
+/* PARALLAX */
+document.addEventListener('mousemove',(e)=>{
+
+  const x = e.clientX / window.innerWidth;
+  const y = e.clientY / window.innerHeight;
+
+  document.querySelector('.card').style.transform =
+  `
+  rotateY(${(x-.5)*3}deg)
+  rotateX(${(y-.5)*-3}deg)
+  `;
+
+});
+
+
 
 </script>
 
